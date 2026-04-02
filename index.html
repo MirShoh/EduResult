@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test natijalari platformasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .capture-safe {
+            font-family: 'Inter', sans-serif !important;
+            letter-spacing: normal !important;
+        }
+
+        .avoid-break {
+            page-break-inside: avoid;
+            break-inside: avoid;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .preview-scroll-area {
+            scrollbar-width: thin;
+            scrollbar-color: #94a3b8 #f1f5f9;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm px-6 py-4 mb-6 sticky top-0 z-50">
+        <div class="max-w-[1500px] mx-auto flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xl shadow-md">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h1 class="text-xl font-bold text-slate-800 tracking-tight">EduResult <span class="text-sm font-medium text-slate-500"></span></h1>
+        </div>
+    </nav>
+
+    <!-- Asosiy ish maydoni -->
+    <div class="max-w-[1500px] mx-auto px-4 sm:px-6 flex flex-col lg:flex-row gap-8 pb-12 items-start relative">
+        
+        <!-- CHAP TOMON: Boshqaruv paneli -->
+        <div class="w-full lg:w-[350px] xl:w-[400px] shrink-0 lg:sticky top-24 z-30 space-y-4">
+            
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-md border border-slate-200">
+                <h2 class="text-lg font-bold mb-5 flex items-center gap-2 text-slate-700">
+                    <i class="fa-solid fa-pen-to-square text-blue-500"></i> Ma'lumotlarni kiritish
+                </h2>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1.5">Test nomi / Sarlavha</label>
+                        <input type="text" id="titleInput" value="Kimyo kichik guruh 30 test natijalari" 
+                            class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+                    </div>
+
+                    <div class="flex gap-3">
+                        <div class="flex-1">
+                            <label class="block text-sm font-semibold text-slate-600 mb-1.5">O'qituvchi</label>
+                            <input type="text" id="teacherInput" value="Aziz Abdurahmonov" 
+                                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div class="w-[30%]">
+                            <label class="block text-sm font-semibold text-slate-600 mb-1.5">Max Ball</label>
+                            <input type="number" id="maxScoreInput" value="30" 
+                                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1.5">Test sanasi</label>
+                        <input type="date" id="dateInput" 
+                            class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none text-slate-700 font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1.5 flex justify-between">
+                            <span>O'quvchilar ro'yxati</span>
+                        </label>
+                        <textarea id="studentsInput" rows="9" 
+                            class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none resize-y text-sm font-mono leading-relaxed"
+                            placeholder="Ism Familiya 20 ta&#10;Yoki Ism 20%"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 mb-2">Dizayn rangi</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="changeTheme('bg-blue-600')" class="w-8 h-8 rounded-full bg-blue-600 ring-2 ring-offset-2 ring-blue-500 theme-btn border-transparent"></button>
+                            <button onclick="changeTheme('bg-emerald-600')" class="w-8 h-8 rounded-full bg-emerald-600 border border-slate-200 theme-btn"></button>
+                            <button onclick="changeTheme('bg-teal-600')" class="w-8 h-8 rounded-full bg-teal-600 border border-slate-200 theme-btn"></button>
+                            <button onclick="changeTheme('bg-indigo-600')" class="w-8 h-8 rounded-full bg-indigo-600 border border-slate-200 theme-btn"></button>
+                            <button onclick="changeTheme('bg-purple-600')" class="w-8 h-8 rounded-full bg-purple-600 border border-slate-200 theme-btn"></button>
+                            <button onclick="changeTheme('bg-rose-600')" class="w-8 h-8 rounded-full bg-rose-600 border border-slate-200 theme-btn"></button>
+                            <button onclick="changeTheme('bg-orange-500')" class="w-8 h-8 rounded-full bg-orange-500 border border-slate-200 theme-btn"></button>
+                            <button onclick="changeTheme('bg-slate-800')" class="w-8 h-8 rounded-full bg-slate-800 border border-slate-200 theme-btn"></button>
+                        </div>
+                    </div>
+
+                    <button onclick="downloadImage()" id="downloadBtn"
+                        class="w-full mt-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-lg shadow-blue-200/50">
+                        <i class="fa-solid fa-download"></i> Rasm qilib saqlash
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- O'NG TOMON: Preview (Rasmga tushadigan joy) -->
+        <div class="w-full lg:flex-1 overflow-x-auto preview-scroll-area bg-slate-200/50 p-4 sm:p-6 lg:p-8 rounded-2xl border border-slate-200 flex justify-start lg:justify-center items-start min-h-[500px] relative z-10">
+            
+            <div class="lg:hidden w-full text-center mb-4 absolute top-2 left-0 text-slate-400 text-xs font-medium animate-pulse pointer-events-none">
+                <i class="fa-solid fa-arrows-left-right"></i> To'liq ko'rish uchun o'ngga suring
+            </div>
+
+            <div id="captureArea" class="bg-white rounded-2xl shadow-xl overflow-hidden capture-safe flex flex-col shrink-0 mt-4 lg:mt-0 transition-all duration-300 origin-top-left lg:origin-top" style="width: 700px;">
+                
+                <!-- Header -->
+                <div id="cardHeader" class="bg-blue-600 p-8 text-white relative overflow-hidden">
+                    <!-- Orqa fondagi bezak markazga o'tkazildi -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-10 text-[130px] pointer-events-none">
+                        <i class="fa-solid fa-ranking-star"></i>
+                    </div>
+
+                    <div class="flex flex-col relative z-10">
+                        <h1 id="previewTitle" class="text-[28px] font-extrabold mb-6 uppercase text-center tracking-wide leading-tight text-white drop-shadow-md">
+                            Kimyo kichik guruh 30 test natijalari
+                        </h1>
+                        
+                        <!-- Markazlashtirilgan Banner (Ikonkalarsiz va toza yozuvlar bilan) -->
+                        <div class="flex flex-row justify-between items-center w-full px-6 h-[76px] rounded-xl bg-white/20 border border-white/30">
+                            
+                            <!-- Chap qism: O'qituvchi -->
+                            <div class="flex flex-col justify-center text-left">
+                                <div class="text-white/80 text-[11px] font-bold uppercase tracking-wider mb-1 leading-none">O'qituvchi</div>
+                                <div id="previewTeacher" class="font-bold text-[18px] text-white leading-none whitespace-nowrap pt-0.5">Aziz Abdurahmonov</div>
+                            </div>
+                            
+                            <!-- O'ng qism: Statistika va Sana -->
+                            <div class="flex flex-row items-center">
+                                
+                                <div class="flex flex-col justify-center text-left">
+                                    <div class="text-white/80 text-[11px] font-bold uppercase tracking-wider mb-1 leading-none">O'rtacha</div>
+                                    <div id="previewAverage" class="font-bold text-[18px] text-white leading-none whitespace-nowrap pt-0.5">0 ball</div>
+                                </div>
+                                
+                                <!-- Ajratuvchi chiziqcha -->
+                                <div class="w-[1px] h-10 bg-white/30 mx-6 block"></div>
+                                
+                                <div class="flex flex-col justify-center text-left">
+                                    <div class="text-white/80 text-[11px] font-bold uppercase tracking-wider mb-1 leading-none">Sana</div>
+                                    <div id="previewDateText" class="font-bold text-[18px] text-white leading-none whitespace-nowrap pt-0.5">02.04.2026</div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Natijalar Ro'yxati -->
+                <div class="p-8 bg-slate-50 flex-1 border-t border-white/10">
+                    <div id="previewList">
+                        <!-- JS orqali ro'yxat tushadi -->
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="mt-8 pt-5 text-center text-slate-400 text-[13px] font-medium flex flex-row items-center justify-center gap-2 border-t border-slate-200">
+                        <i class="fa-solid fa-bolt text-amber-400"></i> <span id="footerStats">Jami: 0 ta o'quvchi</span> • EduResult. Avtomatik hisobot tizimi.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const titleInput = document.getElementById('titleInput');
+        const teacherInput = document.getElementById('teacherInput');
+        const maxScoreInput = document.getElementById('maxScoreInput');
+        const dateInput = document.getElementById('dateInput');
+        const studentsInput = document.getElementById('studentsInput');
+        
+        const previewTitle = document.getElementById('previewTitle');
+        const previewTeacher = document.getElementById('previewTeacher');
+        const previewList = document.getElementById('previewList');
+        const previewDateText = document.getElementById('previewDateText');
+        const previewAverage = document.getElementById('previewAverage');
+        const footerStats = document.getElementById('footerStats');
+        const cardHeader = document.getElementById('cardHeader');
+        const captureArea = document.getElementById('captureArea');
+        
+        let currentTheme = 'bg-blue-600';
+        let currentCols = 1;
+
+        const today = new Date();
+        dateInput.value = today.toISOString().split('T')[0];
+
+        const defaultText = `Qurbonova Fayoza 20 ta\nSharopova Aziza 21 ta\nIslomov Maqsudbek 10%\nBozorova Farangiz 9\nZiyodullayeva Mubina 11 ta\nYusupov Donyor 18\nBozorov Dadabek 14\nJoʻraqulova Sanobar 11%\nMurtozova Zilola 12\nMamanazarova Nigina 11\nErkinov bahora 12\nBoymurodova Nigora 19 ta\nKomilova Shahrizoda 21\nChoriyev Umid 11\nAliyeva Malika 15\nValiyev Vali 17`;
+
+        function formatDate(dateStr) {
+            if(!dateStr) return '';
+            const d = new Date(dateStr);
+            const day = String(d.getDate()).padStart(2, '0');
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const year = d.getFullYear();
+            return `${day}.${month}.${year}`;
+        }
+
+        function parseAndRender() {
+            previewTitle.textContent = titleInput.value || "Sarlavha yo'q";
+            
+            const teacherText = teacherInput.value || "Kiritilmagan";
+            document.getElementById('previewTeacher').textContent = teacherText;
+            
+            previewDateText.textContent = formatDate(dateInput.value);
+            
+            const maxScore = parseInt(maxScoreInput.value) || 30;
+            const text = studentsInput.value;
+            const lines = text.split('\n');
+            const students = [];
+
+            lines.forEach(line => {
+                const trimmed = line.trim();
+                if (!trimmed) return;
+                
+                // MANTIQ: Ism, Ball, va undan keyingi ixtiyoriy matn (ta, %, ball va h.k) ushlanadi.
+                const match = trimmed.match(/^(.+?)(?:[\.\-\s:]+)?(\d+)(?:\s*(.*))?$/i);
+                
+                if (match) {
+                    let name = match[1].trim().replace(/[\.\-:]+$/, '').trim(); 
+                    let score = parseInt(match[2], 10);
+                    let suffix = match[3] ? match[3].trim() : "";
+                    
+                    let displayScore = `${score}`;
+                    if (suffix) {
+                        // Agar % bo'lsa probelsiz, "ta" yoki boshqa harf bo'lsa probel bilan yoziladi
+                        if (suffix.startsWith('%')) {
+                            displayScore = `${score}${suffix}`;
+                        } else {
+                            displayScore = `${score} ${suffix}`;
+                        }
+                    }
+                    
+                    students.push({ name, score, displayScore });
+                } else {
+                    students.push({ name: trimmed, score: 0, displayScore: "0" });
+                }
+            });
+
+            students.sort((a, b) => b.score - a.score);
+
+            const total = students.length;
+            const avg = total > 0 ? (students.reduce((a, b) => a + b.score, 0) / total).toFixed(1) : 0;
+            
+            document.getElementById('previewAverage').textContent = `${avg} ball`;
+            footerStats.textContent = `Jami: ${total} ta o'quvchi`;
+
+            previewList.innerHTML = '';
+            
+            if (total === 0) {
+                previewList.innerHTML = `<div class="text-center py-10 text-slate-400 border-2 border-dashed border-slate-300 rounded-xl w-full">O'quvchilar ro'yxatini kiriting</div>`;
+                captureArea.style.width = '700px';
+                return;
+            }
+
+            if (total <= 15) {
+                currentCols = 1;
+                captureArea.style.width = '700px';
+            } else if (total <= 30) {
+                currentCols = 2;
+                captureArea.style.width = '900px';
+            } else {
+                currentCols = 3;
+                captureArea.style.width = '1250px';
+            }
+            
+            previewList.style.columnCount = currentCols;
+            previewList.style.columnGap = '24px';
+
+            students.forEach((student, index) => {
+                const rank = index + 1;
+                let rankHtml = '';
+                let bgClass = 'bg-white border-slate-200 shadow-sm';
+                let textClass = 'text-slate-700';
+                let scoreColor = 'text-slate-800';
+
+                if (rank === 1) {
+                    rankHtml = `<div class="flex flex-row items-center gap-1.5"><span class="text-amber-600 font-bold w-4 text-left">1</span><i class="fa-solid fa-trophy text-amber-500 text-lg -translate-y-[2px]"></i></div>`;
+                    bgClass = 'bg-gradient-to-r from-emerald-100 to-emerald-50 border-emerald-300 shadow-sm';
+                    textClass = 'text-emerald-900 font-bold';
+                    scoreColor = 'text-emerald-700';
+                } else if (rank === 2) {
+                    rankHtml = `<div class="flex flex-row items-center gap-1.5"><span class="text-slate-500 font-bold w-4 text-left">2</span><i class="fa-solid fa-medal text-slate-400 text-lg -translate-y-[2px]"></i></div>`;
+                    bgClass = 'bg-gradient-to-r from-emerald-50 to-green-50 border-emerald-200 shadow-sm';
+                    textClass = 'text-emerald-800 font-bold';
+                    scoreColor = 'text-emerald-600';
+                } else if (rank === 3) {
+                    rankHtml = `<div class="flex flex-row items-center gap-1.5"><span class="text-orange-600 font-bold w-4 text-left">3</span><i class="fa-solid fa-medal text-orange-500 text-lg -translate-y-[2px]"></i></div>`;
+                    bgClass = 'bg-emerald-50/70 border-emerald-100 shadow-sm';
+                    textClass = 'text-emerald-800 font-bold';
+                    scoreColor = 'text-emerald-600';
+                } else {
+                    rankHtml = `<span class="text-slate-400 font-bold text-[15px] w-full text-left pl-1">${rank}</span>`;
+                }
+
+                let percentage = (student.score / maxScore) * 100;
+                if (percentage > 100) percentage = 100;
+
+                const studentEl = document.createElement('div');
+                studentEl.className = `flex flex-col p-3 rounded-xl border ${bgClass} avoid-break mb-4 w-full`;
+                
+                // student.displayScore o'z ichiga raqamni va % yoki "ta" ni oladi
+                studentEl.innerHTML = `
+                    <div class="flex flex-row items-center gap-3 w-full z-10 mb-2.5">
+                        <div class="w-12 flex justify-start items-center shrink-0">${rankHtml}</div>
+                        <div class="${textClass} flex-1 text-[15px] leading-tight break-words pr-2 font-medium" title="${student.name}">${student.name}</div>
+                        <div class="w-auto min-w-[40px] text-right font-bold text-[17px] ${scoreColor} shrink-0 whitespace-nowrap">${student.displayScore}</div>
+                    </div>
+                    <!-- Progress bar -->
+                    <div class="w-full bg-slate-100 h-1.5 rounded-full mt-auto overflow-hidden">
+                        <div class="h-full rounded-full transition-all duration-500" style="width: ${percentage}%; background-color: ${getThemeColorHex()};"></div>
+                    </div>
+                `;
+                
+                previewList.appendChild(studentEl);
+            });
+        }
+
+        function getThemeColorHex() {
+            if(currentTheme.includes('blue')) return '#2563eb';
+            if(currentTheme.includes('emerald')) return '#059669';
+            if(currentTheme.includes('purple')) return '#9333ea';
+            if(currentTheme.includes('rose')) return '#e11d48';
+            if(currentTheme.includes('slate')) return '#334155';
+            if(currentTheme.includes('indigo')) return '#4f46e5';
+            if(currentTheme.includes('teal')) return '#0d9488';
+            if(currentTheme.includes('orange')) return '#f97316';
+            return '#2563eb';
+        }
+
+        function changeTheme(themeClass) {
+            cardHeader.className = `p-8 text-white relative overflow-hidden transition-colors duration-300 ${themeClass}`;
+            currentTheme = themeClass;
+
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-offset-2', 'ring-blue-500', 'border-transparent');
+                btn.classList.add('border-slate-200');
+            });
+            
+            const activeBtn = Array.from(document.querySelectorAll('.theme-btn')).find(b => b.getAttribute('onclick').includes(themeClass));
+            if(activeBtn) {
+                activeBtn.classList.remove('border-slate-200');
+                activeBtn.classList.add('ring-2', 'ring-offset-2', 'ring-blue-500');
+            }
+
+            parseAndRender();
+        }
+
+        function downloadImage() {
+            const btn = document.getElementById('downloadBtn');
+            const originalText = btn.innerHTML;
+            const scrollArea = captureArea.parentElement;
+            
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Tayyorlanmoqda...';
+            btn.disabled = true;
+
+            const origScroll = scrollArea.scrollLeft;
+            scrollArea.scrollLeft = 0;
+
+            const targetWidth = currentCols === 1 ? 700 : (currentCols === 2 ? 900 : 1250);
+
+            setTimeout(() => {
+                html2canvas(captureArea, {
+                    scale: 2, 
+                    useCORS: true,
+                    backgroundColor: "#f8fafc", 
+                    width: targetWidth,
+                    windowWidth: targetWidth
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = `EduResult_${new Date().getTime()}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Saqlandi!';
+                    btn.classList.replace('bg-blue-600', 'bg-emerald-500');
+                    btn.classList.replace('hover:bg-blue-700', 'hover:bg-emerald-600');
+                    btn.classList.replace('shadow-blue-200/50', 'shadow-emerald-200/50');
+                    
+                    scrollArea.scrollLeft = origScroll;
+
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                        btn.classList.replace('bg-emerald-500', 'bg-blue-600');
+                        btn.classList.replace('hover:bg-emerald-600', 'hover:bg-blue-700');
+                        btn.classList.replace('shadow-emerald-200/50', 'shadow-blue-200/50');
+                    }, 3000);
+                }).catch(err => {
+                    console.error("Xatolik:", err);
+                    alert("Rasm yaratishda xatolik yuz berdi. Iltimos qaytadan urining.");
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    scrollArea.scrollLeft = origScroll;
+                });
+            }, 300);
+        }
+
+        titleInput.addEventListener('input', parseAndRender);
+        teacherInput.addEventListener('input', parseAndRender);
+        maxScoreInput.addEventListener('input', parseAndRender);
+        dateInput.addEventListener('input', parseAndRender);
+        studentsInput.addEventListener('input', parseAndRender);
+
+        window.onload = () => {
+            studentsInput.value = defaultText;
+            parseAndRender();
+            changeTheme('bg-blue-600');
+        };
+
+    </script>
+</body>
+</html>
