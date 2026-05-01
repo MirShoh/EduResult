@@ -70,14 +70,14 @@
                 <div class="space-y-4">
                     <div>
                         <label class="block text-sm font-semibold text-slate-600 mb-1.5">Test nomi / Sarlavha</label>
-                        <input type="text" id="titleInput" value="Kimyo kichik guruh 30 test natijalari" 
+                        <input type="text" id="titleInput" value="" 
                             class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition-all">
                     </div>
 
                     <div class="flex gap-3">
                         <div class="flex-1">
                             <label class="block text-sm font-semibold text-slate-600 mb-1.5">O'qituvchi</label>
-                            <input type="text" id="teacherInput" value="Aziz Abdurahmonov" 
+                            <input type="text" id="teacherInput" value="" 
                                 class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none">
                         </div>
                         <div class="w-[30%]">
@@ -183,7 +183,7 @@
 
                     <!-- Footer -->
                     <div class="mt-8 pt-5 text-center text-slate-400 text-[13px] font-medium flex flex-row items-center justify-center gap-2 border-t border-slate-200">
-                        <i class="fa-solid fa-bolt text-amber-400"></i> <span id="footerStats">Jami: 0 ta o'quvchi</span> • EduResult. Avtomatik hisobot tizimi.
+                        <i class="fa-solid fa-bolt text-amber-400"></i> <span id="footerStats">Jami: 0 ta o'quvchi</span> • YUSUFBEK MAKTABI
                     </div>
                 </div>
             </div>
@@ -212,7 +212,7 @@
         const today = new Date();
         dateInput.value = today.toISOString().split('T')[0];
 
-        const defaultText = `Qurbonova Fayoza 20 ta\nSharopova Aziza 21 ta\nIslomov Maqsudbek 10%\nBozorova Farangiz 9\nZiyodullayeva Mubina 11 ta\nYusupov Donyor 18\nBozorov Dadabek 14\nJoʻraqulova Sanobar 11%\nMurtozova Zilola 12\nMamanazarova Nigina 11\nErkinov bahora 12\nBoymurodova Nigora 19 ta\nKomilova Shahrizoda 21\nChoriyev Umid 11\nAliyeva Malika 15\nValiyev Vali 17`;
+        const defaultText = `Ism-familiya va natijasini kiriting...`;
 
         function formatDate(dateStr) {
             if(!dateStr) return '';
@@ -280,7 +280,7 @@
                 return;
             }
 
-            if (total <= 15) {
+            if (total <= 8) {
                 currentCols = 1;
                 captureArea.style.width = '700px';
             } else if (total <= 30) {
@@ -317,7 +317,7 @@
                     textClass = 'text-emerald-800 font-bold';
                     scoreColor = 'text-emerald-600';
                 } else {
-                    rankHtml = `<span class="text-slate-400 font-bold text-[15px] w-full text-left pl-1">${rank}</span>`;
+                    rankHtml = `<span class="text-slate-400 font-bold text-[19px] w-full text-left pl-1">${rank}</span>`;
                 }
 
                 let percentage = (student.score / maxScore) * 100;
@@ -330,7 +330,7 @@
                 studentEl.innerHTML = `
                     <div class="flex flex-row items-center gap-3 w-full z-10 mb-2.5">
                         <div class="w-12 flex justify-start items-center shrink-0">${rankHtml}</div>
-                        <div class="${textClass} flex-1 text-[15px] leading-tight break-words pr-2 font-medium" title="${student.name}">${student.name}</div>
+                        <div class="${textClass} flex-1 text-[19px] leading-tight break-words pr-2 font-medium" title="${student.name}">${student.name}</div>
                         <div class="w-auto min-w-[40px] text-right font-bold text-[17px] ${scoreColor} shrink-0 whitespace-nowrap">${student.displayScore}</div>
                     </div>
                     <!-- Progress bar -->
